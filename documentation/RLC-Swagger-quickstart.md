@@ -156,14 +156,14 @@ See the [JavaScript Codegen Quick Start for Test](https://github.com/Azure/azure
 
     ```shell
     pnpm turbo build --filter=${PACKAGE_NAME}... --token 1
-    export TEST_MODE=record && pnpm test # this will run live test and generate a recordings folder, you will need to submit it in the PR.
+    export TEST_MODE=record && pnpm test # this runs the tests in playback mode using existing recordings; no new recordings are generated.
     ```
 
     On Windows, you could use `SET`:
 
     ```shell
     pnpm turbo build --filter=${PACKAGE_NAME}... --token 1
-    SET TEST_MODE=record&& pnpm test # this will run live test and generate a recordings folder, you will need to submit it in the PR.
+    SET TEST_MODE=record&& pnpm test # this runs the tests in playback mode using existing recordings; no new recordings are generated.
     ```
 
     You can also run the `playback` mode test if your apis don't have breaking changes and you've already done the recording before.
@@ -179,7 +179,7 @@ See the [JavaScript Codegen Quick Start for Test](https://github.com/Azure/azure
 
     ```shell
     pnpm turbo build --filter=${PACKAGE_NAME}... --token 1
-    SET TEST_MODE=playback&& pnpm test # this will run live test and generate a recordings folder, you will need to submit it in the PR.
+    SET TEST_MODE=playback&& pnpm test # this runs the tests in playback mode using existing recordings; no new recordings are generated.
     ```
 
 3. **Push recording to assets repo**

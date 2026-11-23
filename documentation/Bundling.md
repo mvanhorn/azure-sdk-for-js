@@ -215,7 +215,7 @@ const { BlobServiceClient } = require("@azure/storage-blob");
 // Now do something interesting with BlobServiceClient :)
 ```
 
-requires the follow
+requires the following configuration:
 
 ```js
 // rollup.config.mjs
