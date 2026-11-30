@@ -100,7 +100,7 @@ const client = new AzureVMwareSolutionAPI(credential, subscriptionId);
 
 ```typescript
 async function privateCloudsCreateOrUpdate(resourceGroupName: string, privateCloudName: string): Promise<void> {
-  const result = await client.privateClouds.createOrUpdate(resourceGroupName, privateCloudName, {
+  const poller = client.privateClouds.createOrUpdate(resourceGroupName, privateCloudName, {
     location: "eastus2",
     sku: { name: "AV36" },
     identity: { type: "SystemAssigned" },
@@ -110,6 +110,7 @@ async function privateCloudsCreateOrUpdate(resourceGroupName: string, privateClo
     },
     tags: {},
   });
+  const result = await poller.pollUntilDone();
   console.log(result);
 }
 ```

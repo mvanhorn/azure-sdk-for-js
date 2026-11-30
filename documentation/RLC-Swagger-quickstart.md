@@ -288,7 +288,7 @@ trigger:
       - hotfix/*
   paths:
     include:
-      - sdk/purview/
+      - sdk/agrifood/
 pr:
   branches:
     include:
@@ -300,11 +300,11 @@ pr:
       - feature/v4
   paths:
     include:
-      - sdk/purview/
+      - sdk/agrifood/
 extends:
   template: ../../eng/pipelines/templates/stages/archetype-sdk-client.yml
   parameters:
-    ServiceDirectory: purview
+    ServiceDirectory: agrifood
     Artifacts:
       - name: azure-rest-agrifood-farming
         safeName: azurerestagrifoodfarming
